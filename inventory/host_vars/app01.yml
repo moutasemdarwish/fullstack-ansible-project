@@ -1,0 +1,4 @@
+---
+server_hostname: "app01"
+deployment_environment: "production"
+app_host: "192.168.160.12"

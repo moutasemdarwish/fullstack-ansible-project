@@ -1,0 +1,19 @@
+[Unit]
+Description=Flask Application Service
+After=network.target
+
+[Service]
+User={{ app_user }}
+Group={{ app_group }}
+
+WorkingDirectory={{ app_directory }}
+
+EnvironmentFile={{ app_directory }}/flask-app.env
+
+ExecStart={{ app_venv }}/bin/gunicorn --workers 3 --bind {{ app_host }}:{{ app_port }} app:app
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

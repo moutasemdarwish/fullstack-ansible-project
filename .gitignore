@@ -1,0 +1,48 @@
+# Ansible logs and temporary files
+ansible.log
+*.retry
+*.log
+
+# Ansible temporary directories
+.ansible/
+__pycache__/
+*.py[cod]
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# SSH private keys and credentials
+id_rsa
+id_ed25519
+*.pem
+*.key
+*.ppk
+.ssh/
+
+# Environment files containing secrets
+.env
+.env.*
+!.env.example
+
+# Virtual machine images and disks
+*.qcow2
+*.vdi
+*.vmdk
+*.vagrant/
+*.box
+*.iso
+*.img
+
+# Backup archives
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

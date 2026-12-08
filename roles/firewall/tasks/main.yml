@@ -1,0 +1,52 @@
+
+---
+# Install UFW Firewall
+- name: Install UFW package
+  ansible.builtin.apt:
+    name: "{{ firewall_package }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+# Allow SSH from Ansible Control Node
+- name: Allow SSH from Ansible Control Node
+  community.general.ufw:
+    rule: allow
+    direction: in
+    from_ip: "{{ firewall_ssh_source }}"
+    port: "{{ firewall_ssh_port }}"
+    proto: tcp
+    comment: "Allow SSH from Ansible Control Node"
+
+# Allow Gunicorn from NGINX only
+- name: Allow Gunicorn from NGINX Server
+  community.general.ufw:
+    rule: allow
+    direction: in
+    from_ip: "{{ firewall_app_source }}"
+    port: "{{ firewall_app_port }}"
+    proto: tcp
+    comment: "Allow Gunicorn from NGINX"
+
+# Set default incoming policy
+- name: Set default incoming policy
+  community.general.ufw:
+    direction: incoming
+    default: "{{ firewall_default_incoming_policy }}"
+
+# Set default outgoing policy
+- name: Set default outgoing policy
+  community.general.ufw:
+    direction: outgoing
+    default: "{{ firewall_default_outgoing_policy }}"
+
+# Configure firewall logging
+- name: Configure firewall logging
+  community.general.ufw:
+    logging: "{{ firewall_logging }}"
+
+# Enable firewall - MUST BE LAST
+- name: Enable UFW firewall
+  community.general.ufw:
+    state: enabled
+  when: firewall_enabled | bool

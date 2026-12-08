@@ -1,0 +1,9 @@
+---
+# Install Database server
+
+- name: install mariadb server
+  hosts: dbservers
+  become: true
+
+  roles:
+    - database 

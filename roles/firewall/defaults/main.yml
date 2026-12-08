@@ -1,0 +1,22 @@
+---
+# Firewall Configuration
+
+firewall_package: ufw
+
+# Firewall state
+firewall_enabled: true
+
+# Default policies
+firewall_default_incoming_policy: deny
+firewall_default_outgoing_policy: allow
+
+# SSH Management Access
+firewall_ssh_port: 22
+firewall_ssh_source: "192.168.160.10"
+
+# Application Access
+firewall_app_port: 5000
+firewall_app_source: "192.168.160.11"
+
+# Firewall Logging
+firewall_logging: low

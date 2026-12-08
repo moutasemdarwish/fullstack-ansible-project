@@ -1,0 +1,94 @@
+---
+#SPDX-License-Identifier: MIT-0
+
+# Install Python dependencies
+
+- name: Install Python packages
+  ansible.builtin.apt:
+    name:
+      - python3
+      - python3-pip
+      - python3-venv
+      - acl
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+- name: Create Flask application group
+  ansible.builtin.group:
+    name: "{{ app_group }}"
+    state: present
+- name: Create Flask application user
+  ansible.builtin.user:
+    name: "{{ app_user }}"
+    group: "{{ app_group }}"
+    home: "{{ app_directory }}"
+    shell: /usr/sbin/nologin
+    system: true
+    create_home: false
+    state: present
+- name: Create application directory
+  ansible.builtin.file:
+    path: "{{ app_directory }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_group }}"
+    mode: '0750'
+- name: Deploy Flask application
+  ansible.builtin.copy:
+    src: app.py
+    dest: "{{ app_directory }}/app.py"
+    owner: "{{ app_user }}"
+    group: "{{ app_group }}"
+    mode: '0640'
+  notify: Restart Flask application
+- name: Deploy Python requirements
+  ansible.builtin.copy:
+    src: requirements.txt
+    dest: "{{ app_directory }}/requirements.txt"
+    owner: "{{ app_user }}"
+    group: "{{ app_group }}"
+    mode: '0640'
+
+# Deploy database environment variables
+- name: Deploy Flask database environment file
+  ansible.builtin.template:
+    src: flask-app.env.j2
+    dest: "{{ app_directory }}/flask-app.env"
+    owner: root
+    group: "{{ app_group }}"
+    mode: '0640'
+  no_log: true
+  notify: Restart Flask application
+
+- name: Create Python virtual environment
+  become_user: "{{ app_user }}"
+  ansible.builtin.command:
+    cmd: "python3 -m venv {{ app_venv }}"
+    creates: "{{ app_venv }}/bin/activate"
+- name: Install Flask application dependencies
+  become_user: "{{ app_user }}"
+  ansible.builtin.pip:
+    requirements: "{{ app_directory }}/requirements.txt"
+    virtualenv: "{{ app_venv }}"
+- name: Set secure virtual environment permissions
+  ansible.builtin.file:
+    path: "{{ app_venv }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_group }}"
+    mode: '0750'
+- name: Deploy Flask systemd service
+  ansible.builtin.template:
+    src: flask-app.service.j2
+    dest: "/etc/systemd/system/{{ app_service_name }}.service"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Flask application
+
+- name: Enable and start Flask application
+  ansible.builtin.systemd_service:
+    name: "{{ app_service_name }}"
+    daemon_reload: true
+    enabled: true
+    state: started

@@ -1,0 +1,8 @@
+---
+- name: Configure Chrony on all managed servers
+  hosts: all
+  become: true
+  gather_facts: true
+
+  roles:
+    - chrony

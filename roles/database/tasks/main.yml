@@ -1,0 +1,94 @@
+
+---
+# tasks file for role/database
+
+# 1. Install MariaDB Server
+- name: Install MariaDB server
+  ansible.builtin.apt:
+    name: mariadb-server
+    state: present
+  become: true
+
+# 2. Install Python MySQL dependency
+- name: Install Python MySQL dependency
+  ansible.builtin.apt:
+    name: python3-pymysql
+    state: present
+  become: true
+
+# 2. Configure MariaDB bind-address
+- name: Set MariaDB bind-address
+  ansible.builtin.lineinfile:
+    path: /etc/mysql/mariadb.conf.d/50-server.cnf
+    regexp: '^\s*bind-address\s*='
+    line: 'bind-address = 192.168.160.13'
+  notify: Restart MariaDB
+
+# 3. Install UFW Firewall
+- name: Install UFW firewall
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+
+# 4. Allow SSH from Ansible Control
+- name: Allow SSH from Ansible Control
+  community.general.ufw:
+    rule: allow
+    from_ip: 192.168.160.10
+    to_ip: 192.168.160.13
+    proto: tcp
+    port: '22'
+
+# 5. Allow MariaDB from APP01
+- name: Allow MariaDB from APP01
+  community.general.ufw:
+    rule: allow
+    from_ip: 192.168.160.12
+    to_ip: 192.168.160.13
+    proto: tcp
+    port: '3306'
+
+# Set default incoming policy to deny
+
+- name: default incoming policy
+  community.general.ufw:
+    default: deny
+    direction: incoming
+
+# Set default outgoing policy to allow
+- name: Set default outgoing policy to allow
+  community.general.ufw:
+    default: allow
+    direction: outgoing
+
+# Disable IPv6 management in UFW
+- name: Disable IPv6 management in UFW
+  ansible.builtin.lineinfile:
+    path: /etc/default/ufw
+    regexp: '^IPV6='
+    line: 'IPV6=no'
+
+# Enable UFW firewall
+- name: Enable UFW firewall
+  community.general.ufw:
+    state: enabled
+# 10. Create Flask database
+- name: Create Flask database
+  community.mysql.mysql_db:
+    name: "{{ db_name }}"
+    state: present
+    login_user: root
+    login_unix_socket: "{{ db_login_unix_socket }}"
+
+# 11. Create Flask database user
+- name: Create Flask database user
+  community.mysql.mysql_user:
+    name: "{{ db_user }}"
+    host: "{{ db_user_host }}"
+    password: "{{ db_user_password }}"
+    column_case_sensitive: false
+    priv: "{{ db_name }}.*:SELECT,INSERT,UPDATE,DELETE"
+    state: present
+    login_user: root
+    login_unix_socket: "{{ db_login_unix_socket }}"
+  no_log: true

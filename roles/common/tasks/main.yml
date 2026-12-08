@@ -1,0 +1,21 @@
+
+---
+# Update APT package cache
+- name: Update APT package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+# Install common administration packages
+- name: Install common packages
+  ansible.builtin.apt:
+    name: "{{ common_packages }}"
+    state: present
+
+# Ensure administrative user exists and belongs to sudo group
+- name: Ensure admin user belongs to sudo group
+  ansible.builtin.user:
+    name: "{{ admin_user }}"
+    groups: "{{ admin_group }}"
+    append: true
+    state: present

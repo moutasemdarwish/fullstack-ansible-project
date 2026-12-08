@@ -1,0 +1,21 @@
+---
+# Flask Application Configuration
+
+app_name: flask-app
+
+app_user: flask
+app_group: flask
+
+app_directory: /opt/flask-app
+app_venv: /opt/flask-app/venv
+
+app_port: 5000
+app_host: 192.168.160.12
+app_service_name: flask-app
+
+# MariaDB Configuration
+app_db_host: 192.168.160.13
+app_db_port: 3306
+app_db_name: flaskdb
+app_db_user: flask
+app_db_password: "{{ vault_db_password }}"

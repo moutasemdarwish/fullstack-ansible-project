@@ -1,0 +1,9 @@
+---
+- name: Configure Firewall on Application Servers
+  hosts: appservers
+  become: true
+  gather_facts: true
+  serial: 1
+
+  roles:
+    - firewall

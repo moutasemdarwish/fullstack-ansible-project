@@ -1,0 +1,6 @@
+---
+# Restart Chrony when configuration changes
+- name: Restart Chrony
+  ansible.builtin.systemd_service:
+    name: "{{ ntp_service }}"
+    state: restarted

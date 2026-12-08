@@ -1,0 +1,16 @@
+
+---
+# Common administration packages
+common_packages:
+  - curl
+  - wget
+  - git
+  - vim
+  - htop
+  - unzip
+  - tree
+  - sudo
+
+# Administrative user configuration
+admin_user: ansible
+admin_group: sudo

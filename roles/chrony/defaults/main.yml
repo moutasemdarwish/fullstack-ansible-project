@@ -1,0 +1,20 @@
+
+---
+# Chrony configuration
+ntp_enabled: true
+
+ntp_package: chrony
+ntp_service: chrony
+ntp_config_file: /etc/chrony/chrony.conf
+
+# System timezone
+timezone: Europe/Paris
+
+# Time synchronization configuration
+ntp_driftfile: /var/lib/chrony/chrony.drift
+
+ntp_servers:
+  - 0.debian.pool.ntp.org
+  - 1.debian.pool.ntp.org
+  - 2.debian.pool.ntp.org
+  - 3.debian.pool.ntp.org

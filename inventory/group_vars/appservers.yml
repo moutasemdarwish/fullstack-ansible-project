@@ -1,0 +1,4 @@
+---
+server_role: "application"
+app_service: "flask"
+app_port: 5000

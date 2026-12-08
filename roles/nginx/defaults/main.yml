@@ -1,0 +1,13 @@
+---
+# NGINX Configuration
+
+nginx_package: nginx
+nginx_service: nginx
+
+nginx_document_root: /var/www/html
+nginx_index_file: index.html
+
+# Reverse Proxy Configuration
+nginx_proxy_enabled: true
+nginx_backend_host: "192.168.160.12"
+nginx_backend_port: 5000

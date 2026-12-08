@@ -1,0 +1,11 @@
+
+#!/bin/bash
+
+echo "===== INVENTORY ====="
+cat inventory/hosts.ini
+
+echo "===== ANSIBLE CONFIG ====="
+cat ansible.cfg
+
+echo "===== MAIN PLAYBOOK ====="
+cat playbooks/site.yml

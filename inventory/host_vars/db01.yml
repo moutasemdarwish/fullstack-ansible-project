@@ -1,0 +1,3 @@
+---
+server_hostname: "db01"
+deployment_environment: "production"

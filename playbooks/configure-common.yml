@@ -1,0 +1,8 @@
+---
+- name: Configure common settings on all managed servers
+  hosts: all
+  become: true
+  gather_facts: true
+
+  roles:
+    - common

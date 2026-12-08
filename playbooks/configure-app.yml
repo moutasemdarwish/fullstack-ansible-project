@@ -1,0 +1,7 @@
+---
+- name: Configure Flask Application Server
+  hosts: appservers
+  become: true
+
+  roles:
+    - app

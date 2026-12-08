@@ -1,0 +1,22 @@
+
+---
+# Main Deployment Playbook
+# Full Stack Infrastructure Deployment
+
+- name: Configure common settings
+  ansible.builtin.import_playbook: configure-common.yml
+
+- name: Configure time synchronization
+  ansible.builtin.import_playbook: configure-chrony.yml
+
+- name: Configure MariaDB database server
+  ansible.builtin.import_playbook: configure-database.yml
+
+- name: Configure Flask application server
+  ansible.builtin.import_playbook: configure-app.yml
+
+- name: Configure application firewall
+  ansible.builtin.import_playbook: configure-firewall.yml
+
+- name: Configure Nginx web server
+  ansible.builtin.import_playbook: configure-nginx.yml

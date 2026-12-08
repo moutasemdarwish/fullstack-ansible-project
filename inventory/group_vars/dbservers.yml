@@ -1,0 +1,4 @@
+---
+server_role: "database"
+db_service: "postgresql"
+db_port: 5432

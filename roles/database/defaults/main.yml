@@ -1,0 +1,7 @@
+---
+# Database configuration
+db_name: flaskdb
+db_user: flask
+db_user_host: 192.168.160.12
+db_login_unix_socket: /run/mysqld/mysqld.sock
+db_user_password: "{{ vault_db_password }}"

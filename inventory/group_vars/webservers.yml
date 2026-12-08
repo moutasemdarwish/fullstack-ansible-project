@@ -1,0 +1,10 @@
+---
+server_role: "web"
+web_service: "nginx"
+web_port: 80
+
+# Nginx configuration
+nginx_package: "nginx"
+nginx_service: "nginx"
+nginx_document_root: "/var/www/html"
+nginx_index_file: "index.html"

@@ -1,0 +1,49 @@
+---
+# Install Chrony package
+- name: Update APT package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ntp_enabled | bool
+
+- name: Install Chrony
+  ansible.builtin.apt:
+    name: "{{ ntp_package }}"
+    state: present
+  when: ntp_enabled | bool
+
+# Configure system timezone
+- name: Configure system timezone
+  community.general.timezone:
+    name: "{{ timezone }}"
+  when: ntp_enabled | bool
+
+# Deploy Chrony configuration
+- name: Deploy Chrony configuration
+  ansible.builtin.template:
+    src: chrony.conf.j2
+    dest: "{{ ntp_config_file }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart Chrony
+  when: ntp_enabled | bool
+
+# Validate Chrony configuration
+- name: Validate Chrony configuration
+  ansible.builtin.command:
+    argv:
+      - /usr/sbin/chronyd
+      - -p
+      - -f
+      - "{{ ntp_config_file }}"
+  changed_when: false
+  when: ntp_enabled | bool
+
+# Enable and start Chrony service
+- name: Enable and start Chrony
+  ansible.builtin.systemd_service:
+    name: "{{ ntp_service }}"
+    state: started
+    enabled: true
+  when: ntp_enabled | bool

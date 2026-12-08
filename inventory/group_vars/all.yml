@@ -1,0 +1,31 @@
+---
+# Global configuration
+timezone: "Europe/Paris"
+
+# Time synchronization
+ntp_enabled: true
+ntp_service: "chrony"
+ntp_package: "chrony"
+
+ntp_servers:
+  - "0.debian.pool.ntp.org"
+  - "1.debian.pool.ntp.org"
+  - "2.debian.pool.ntp.org"
+  - "3.debian.pool.ntp.org"
+
+ntp_driftfile: "/var/lib/chrony/chrony.drift"
+ntp_config_file: "/etc/chrony/chrony.conf"
+
+# Common administration settings
+admin_user: "ansible"
+admin_group: "sudo"
+# Common packages
+common_packages:
+  - curl
+  - wget
+  - git
+  - vim
+  - htop
+  - unzip
+  - tree
+  - sudo
